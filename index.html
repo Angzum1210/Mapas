@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5fa8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mapas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Gestión de Mapas</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#cfd6e4;--pri:#1f5fa8;--nec:#f59e0b;--ok:#22a06b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+button,.mc,.ov polygon,nav button{touch-action:manipulation}
+header{padding-top:calc(12px + env(safe-area-inset-top))!important;padding-left:calc(16px + env(safe-area-inset-left))!important;padding-right:calc(16px + env(safe-area-inset-right))!important}
+main{padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
+#mapscroll{overflow:auto;-webkit-overflow-scrolling:touch;max-height:78vh;border-radius:8px}
+.zoom{display:flex;gap:12px;align-items:center;justify-content:center;margin:6px 0}
+.zoom .btn{min-width:48px;font-size:20px;line-height:1;padding:8px 14px}
+.btn{min-height:42px}
+dialog{max-height:92vh;overflow:auto}
+dialog:not([open]){display:none}
+dialog[open]{position:fixed;inset:0;margin:auto;z-index:50}
+@media(max-width:600px){main{padding:10px}.card{padding:10px}header h1{font-size:16px}th,td{padding:5px 6px}}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--pri);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font-size:18px;margin:0;flex:1}
+header button{background:#ffffff26;color:#fff;border:0;border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.hide{display:none!important}
+.search{max-width:420px;margin-bottom:12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column}
+.mc:hover{border-color:var(--pri);box-shadow:0 2px 10px #0002}
+.mc .th{height:130px;background:#eef1f7;overflow:hidden}
+.mc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mc .tx{padding:8px 10px}.mc b{display:block;font-size:14px}.mc span{font-size:12px;color:var(--mut)}
+.mc .num{display:inline-block;background:var(--pri);color:#fff;border-radius:6px;padding:0 7px;margin-right:5px;font-size:12px;font-weight:700}
+h3.grp{margin:20px 0 8px;font-size:15px;color:var(--mut)}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:0 8px;position:sticky;top:0;z-index:5;overflow-x:auto}
+nav button{border:0;background:none;padding:12px 14px;font-size:14px;cursor:pointer;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+.tab{display:none}.tab.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:17px}
+.tip{font-size:13px;color:var(--mut);margin:0 0 10px}
+.mapwrap{position:relative;max-width:900px;margin:0 auto;line-height:0;cursor:pointer}
+.mapwrap img{width:100%;display:block;user-select:none;-webkit-user-drag:none}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:22px;border-radius:12px;padding:0 5px;border:2px solid #fff;box-shadow:0 1px 4px #0007;color:#fff;font:700 11px/18px system-ui;text-align:center;cursor:pointer;white-space:nowrap}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ov polygon{fill:rgba(0,0,0,0);pointer-events:all;cursor:pointer;mix-blend-mode:multiply}
+.ov polygon:hover{stroke:#1f5fa8;stroke-width:.25}
+.ov polygon.nec{fill:rgba(245,158,11,.75)}.ov polygon.ok{fill:rgba(34,160,107,.7)}
+.bg{position:absolute;transform:translate(-50%,-110%);font:700 10px/14px system-ui;color:#fff;background:rgba(0,0,0,.6);border-radius:8px;padding:0 4px;pointer-events:none}
+.pin.nec{background:var(--nec)}.pin.ok{background:var(--ok)}
+.pages{display:flex;gap:6px;margin-bottom:8px;justify-content:center}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.btn{border:0;background:var(--pri);color:#fff;padding:9px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.btn.sec{background:#e7ebf3;color:var(--ink)}.btn.nec{background:var(--nec)}.btn.ok{background:var(--ok)}.btn.del{background:#c0392b}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.chip{position:relative;border:1px solid #3b6aa5;background:#fff;border-radius:8px;min-height:46px;font:700 15px system-ui;cursor:pointer;color:var(--ink)}
+.chip .bd{position:absolute;right:3px;top:2px;font-size:10px;border-radius:8px;padding:0 5px;color:#fff;background:var(--nec)}
+.chip.s-nec{box-shadow:inset 0 0 0 4px var(--nec)}.chip.s-ok{box-shadow:inset 0 0 0 4px var(--ok)}.chip.s-ok .bd{background:var(--ok)}
+.chip.sel{outline:3px solid var(--pri);outline-offset:-3px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:#eef1f7}
+dialog{border:0;border-radius:14px;padding:18px;width:min(460px,94vw);box-shadow:0 10px 40px #0005}
+dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;color:#fff}
+.hist{max-height:140px;overflow:auto;font-size:12px;border-top:1px solid var(--line);margin-top:8px}
+.hist div{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.hist a,.del{color:#c0392b;cursor:pointer}
+.syncb{font-size:12px;background:#ffffff26;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+#printArea{display:none}#printArea td{height:26px}#printArea h2{margin:14px 0 4px}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea .brk{page-break-before:always}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">🗺️ Gestión de mapas</h1>
+  <span id="sync" class="syncb" title="Toca para sincronizar ahora">☁ …</span>
+  <button id="back" class="hide">← Mapas</button>
+</header>
+
+<!-- MENÚ -->
+<main id="menuView">
+  <p class="tip" style="font-size:15px">Selecciona el mapa que vas a predicar:</p>
+  <input class="search" id="q" placeholder="Buscar por nombre o número…">
+  <div id="menu"></div>
+  <div class="card" style="margin-top:20px">
+    <h2>☁ Sincronización con Google Drive</h2>
+    <p class="tip">Cuando alguien guarda un registro, se sube a Google Drive y todos ven los cambios. Pega aquí la URL de la aplicación web (termina en /exec) y la clave.</p>
+    <div class="form">
+      <div style="grid-column:1/-1"><label>URL de la aplicación web</label><input id="s-url" placeholder="https://script.google.com/macros/s/…/exec"></div>
+      <div><label>Clave</label><input id="s-key" type="password"></div>
+    </div>
+    <div class="btns"><button class="btn" id="s-save">Guardar y sincronizar</button><button class="btn sec" id="s-off">Desconectar</button></div>
+  </div>
+  <div class="card">
+    <h2>Datos generales</h2>
+    <div class="btns">
+      <button class="btn sec" id="b-csv">Exportar todos los registros (CSV)</button>
+      <button class="btn sec" id="b-json">Respaldo completo (JSON)</button>
+      <button class="btn sec" id="b-imp">Importar respaldo</button>
+      <button class="btn del" id="b-reset">Borrar todo</button>
+      <input type="file" id="file" accept=".json" hidden>
+    </div>
+    <p class="tip">Los datos se guardan en este navegador. Usa el respaldo JSON para pasarlos a otro dispositivo.</p>
+  </div>
+</main>
+
+<!-- MAPA -->
+<div id="appView" class="hide">
+<nav id="nav">
+  <button data-t="mapa" class="on">Mapa</button>
+  <button data-t="hoja">Hoja de registro</button>
+</nav>
+<main>
+  <section id="mapa" class="tab on">
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <p class="tip">👆 <b>Toca la casa en el mapa</b> (el recuadro con su número) y elige «No en casa» (se pone <span style="color:var(--nec)"><b>naranja</b></span>) o «Atendido» (se pone <span style="color:var(--ok)"><b>verde</b></span>). La hoja de registro se actualiza sola. Si un número no se deja tocar, toca el lugar vacío y escribe el número de casa.</p>
+      <div class="pages" id="pages"></div>
+      <div class="zoom"><button class="btn sec" id="z-out" aria-label="Alejar">−</button><span id="z-val">100%</span><button class="btn sec" id="z-in" aria-label="Acercar">+</button></div>
+      <div id="mapscroll"><div class="mapwrap" id="mapwrap"></div></div>
+      <div class="btns" style="justify-content:center"><button class="btn ok finish">✔ Terminé este mapa – subir cambios</button><button class="btn sec" id="b-cycle">Iniciar nuevo ciclo en este mapa</button></div>
+      <p class="tip" id="cycleinfo" style="text-align:center"></p>
+    </div>
+  </section>
+
+  <section id="hoja" class="tab">
+    <div class="card">
+      <h2>Hoja de registro</h2>
+      <p class="tip">Se llena sola: cada casa que se marca en el mapa aparece aquí al instante. Toca una fila para ver su historial o agregar otra visita.</p>
+      <div class="form">
+        <div><label>Resultado</label><select id="h-res"><option value="">Todos</option><option value="nec">No en casa</option><option value="ok">Atendido</option></select></div>
+        <div><label>Ver</label><select id="h-cycle"><option value="c">Ciclo actual</option><option value="a">Todo el historial</option></select></div>
+      </div>
+      <div style="overflow:auto"><table><thead><tr><th>Casa</th><th>Resultado</th><th>No en casa</th><th>1.ª visita</th><th>2.ª visita</th><th>3.ª visita</th><th>Publicador</th><th>Nota</th></tr></thead><tbody id="h-body"></tbody></table></div>
+      <p id="h-empty" class="tip hide">Aún no hay casas marcadas. Ve a la pestaña Mapa y toca una casa.</p>
+      <div class="btns"><button class="btn ok finish">✔ Terminé – subir cambios</button><button class="btn sec" id="b-print">🖨️ Imprimir hoja</button></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<dialog id="dlg">
+  <h3 id="d-title"></h3>
+  <div id="d-sub" class="tip"></div>
+  <div class="form" style="grid-template-columns:1fr 1fr">
+    <div id="d-lblbox" style="grid-column:1/-1"><label>Número de casa</label><input id="d-label" placeholder="Ej.: 23" inputmode="text"></div>
+    <div><label>Fecha</label><input id="d-date" type="date"></div>
+    <div><label>Publicador</label><input id="d-who"></div>
+    <div style="grid-column:1/-1"><label>Nota</label><input id="d-note"></div>
+  </div>
+  <div class="btns"><button class="btn nec" id="d-nec">No en casa</button><button class="btn ok" id="d-ok">Atendido</button></div>
+  <div class="hist" id="d-hist"></div>
+  <div class="btns" style="justify-content:space-between"><button class="btn del hide" id="d-pin">Eliminar marca</button><button class="btn sec" id="d-close">Cerrar</button></div>
+</dialog>
+<div id="printArea"></div>
+
+<script src="data.js"></script>
+<script>
+
+const KEY='gestion-mapas-todos-v1';
+let S=load();
+function fresh(){return {who:'',cycle:{},cfg:{},cfgTs:{},pins:{},records:[],deleted:{}}}
+function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));scheduleSync()}
+const $=s=>document.querySelector(s);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const fmt=d=>d?d.split('-').reverse().join('/'):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mapById=id=>MAPS.find(m=>m.id==id);
+const cyc=m=>S.cycle[m]||0;
+const RN={nec:'No en casa',ok:'Atendido'};
+let M=null, page=0;
+
+function status(m,sp){
+  const r=S.records.filter(x=>x.m==m&&x.sp==sp&&x.ts>=cyc(m)).sort((a,b)=>a.ts-b.ts);
+  return {s:r.length?r[r.length-1].r:'',nec:r.filter(x=>x.r=='nec').length,recs:r};
+}
+function counts(m){
+  const spots={};S.records.filter(r=>r.m==m&&r.ts>=cyc(m)).forEach(r=>spots[r.sp]=1);
+  let nec=0,ok=0;Object.keys(spots).forEach(sp=>{const s=status(m,sp).s;s=='nec'?nec++:ok++});
+  return {nec,ok};
+}
+
+// ---------- Menú ----------
+function renderMenu(){
+  const q=$('#q').value.trim().toLowerCase();
+  const list=MAPS.filter(m=>!q||(m.name+' '+m.num).toLowerCase().includes(q));
+  const card=m=>{const c=counts(m.id);return `<button class="mc" data-id="${m.id}"><div class="th"><img loading="lazy" src="${m.imgs[0]}" alt=""></div><div class="tx"><b>${m.num?`<span class="num">${m.num}</span>`:''}${esc(m.name)}</b><span>${c.nec} no en casa · ${c.ok} atendidos</span></div></button>`};
+  const t=list.filter(m=>m.num), n=list.filter(m=>!m.num);
+  $('#menu').innerHTML=(t.length?`<h3 class="grp">Territorios</h3><div class="menu">${t.map(card).join('')}</div>`:'')+(n.length?`<h3 class="grp">Negocios</h3><div class="menu">${n.map(card).join('')}</div>`:'')||'<p class="tip">Sin resultados.</p>';
+}
+$('#q').oninput=renderMenu;
+$('#menu').onclick=e=>{const b=e.target.closest('.mc');if(b)location.hash='m'+b.dataset.id};
+$('#back').onclick=()=>{location.hash=''};
+function route(){
+  const id=location.hash.slice(2);const m=location.hash.startsWith('#m')?mapById(id):null;
+  M=m?m.id:null;page=0;
+  $('#menuView').classList.toggle('hide',!!m);$('#appView').classList.toggle('hide',!m);$('#back').classList.toggle('hide',!m);
+  $('#title').textContent=m?`🗺️ ${m.num?'Territorio '+m.num+' – ':''}${m.name}`:'🗺️ Gestión de mapas';
+  if(m)setTab('mapa')
+  renderAll();window.scrollTo(0,0);
+}
+window.onhashchange=route;
+
+// ---------- Pestañas ----------
+function setTab(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==t))}
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(t){setTab(t);renderAll()}};
+
+// ---------- Mapa con marcas ----------
+function renderMap(){
+  const m=mapById(M);const c=counts(M);
+  $('#stats').innerHTML=[['No en casa',c.nec],['Atendidos',c.ok],['Total marcados',c.nec+c.ok]].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('');
+  $('#pages').innerHTML=m.imgs.length>1?m.imgs.map((_,i)=>`<button class="btn ${i==page?'':'sec'}" data-p="${i}">Parte ${i+1}</button>`).join(''):'';
+  const pins=(S.pins[M]||[]).filter(p=>p.i==page).map(p=>{const st=status(M,'P|'+p.id);if(!st.s)return '';
+    return `<div class="pin ${st.s}" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%">${esc(p.label||'•')}${st.nec>1?' ×'+st.nec:''}</div>`}).join('');
+  const cl=(m.nums||[])[page]||[];let poly='',bgs='';
+  cl.forEach((n,k)=>{const st=status(M,`N|${page}|${k}`);poly+=`<polygon class="${st.s}" data-k="${k}" points="${n.p.map(a=>a.join(',')).join(' ')}"><title>Casa ${n.t||'(sin número)'}</title></polygon>`;
+    if(st.s)bgs+=`<div class="bg" style="left:${n.cx}%;top:${n.cy}%">${st.s=='ok'?'✓':st.nec+'×'}</div>`});
+  const nbs=`<svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none">${poly}</svg>`+bgs;
+  applyZoom();
+  $('#mapwrap').innerHTML=`<img src="${m.imgs[page]}" alt="${esc(m.name)}">`+nbs+pins;
+  $('#cycleinfo').textContent=cyc(M)?'Ciclo iniciado el '+new Date(cyc(M)).toLocaleDateString('es'):'Ciclo iniciado desde el primer registro.';
+}
+$('#pages').onclick=e=>{const p=e.target.dataset.p;if(p!=null){page=+p;renderMap()}};
+$('#mapwrap').onclick=e=>{
+  const nb=e.target.closest('polygon');
+  if(nb){const n=mapById(M).nums[page][+nb.dataset.k],sp=`N|${page}|${nb.dataset.k}`;
+    const lr=S.records.filter(r=>r.m==M&&r.sp==sp&&r.label).sort((a,b)=>b.ts-a.ts)[0];
+    return openDlg({sp,label:'',ask:true,prefill:lr?lr.label.replace(/^Casa /,''):n.t})}
+  const pin=e.target.closest('.pin');
+  if(pin){const p=S.pins[M].find(x=>x.id==pin.dataset.pin);return openDlg({sp:'P|'+p.id,label:p.label,pin:p})}
+  const img=$('#mapwrap img'),r=img.getBoundingClientRect();
+  openDlg({sp:null,label:'',xy:{x:+((e.clientX-r.left)/r.width*100).toFixed(2),y:+((e.clientY-r.top)/r.height*100).toFixed(2),i:page}});
+};
+
+// ---------- Diálogo ----------
+let D=null;
+function openDlg(ctx){
+  D=ctx;const isPin=ctx.pin||ctx.xy||ctx.ask;
+  $('#d-title').textContent=ctx.sp==null?'Nueva marca':(ctx.ask?(ctx.prefill?'Casa '+ctx.prefill:'Casa sin número'):ctx.pin?'Casa '+ctx.label:(ctx.label||'Marca'));
+  $('#d-sub').textContent=ctx.sp==null?'Se guardará en el punto que tocaste.':'';
+  $('#d-lblbox').classList.toggle('hide',!isPin);$('#d-label').value=ctx.prefill??ctx.label??'';
+  $('#d-pin').classList.toggle('hide',!ctx.pin);
+  $('#d-date').value=today();$('#d-who').value=S.who||'';$('#d-note').value='';
+  renderDHist();$('#dlg').showModal();
+}
+function renderDHist(){
+  const rs=D.sp?S.records.filter(x=>x.m==M&&x.sp==D.sp).sort((a,b)=>b.ts-a.ts):[];
+  $('#d-hist').innerHTML=rs.length?rs.map(r=>`<div><span><span class="pill" style="background:var(--${r.r=='ok'?'ok':'nec'})">${RN[r.r]}</span> ${fmt(r.date)} ${esc(r.who)} ${esc(r.note)}${r.ts<cyc(M)?' <i>(ciclo anterior)</i>':''}</span><a data-del="${r.id}">borrar</a></div>`).join(''):'<div class="tip">Sin registros.</div>';
+}
+$('#d-hist').onclick=e=>{const id=e.target.dataset.del;if(id){delRec(id);save();renderDHist();renderAll()}};
+function addRec(sp,label,r,date,who,note){S.records.push({id:Date.now()+Math.random(),m:M,sp,label,r,date,who,note,ts:Date.now()})}
+function quick(r){
+  const label=$('#d-label').value.trim();
+  if((D.sp==null||D.pin||D.ask)&&!label){alert('Escribe el número de casa.');$('#d-label').focus();return}
+  if(D.sp==null){const id=Date.now();(S.pins[M]=S.pins[M]||[]).push({id,label,u:Date.now(),...D.xy});D.sp='P|'+id;D.pin=S.pins[M][(S.pins[M]).length-1];D.xy=null;$('#d-pin').classList.remove('hide')}
+  else if(D.pin){D.pin.label=label;D.pin.u=Date.now();}
+  const lab=D.ask?'Casa '+label:(D.pin?label:D.label);
+  addRec(D.sp,lab,r,$('#d-date').value||today(),$('#d-who').value.trim(),$('#d-note').value.trim());
+  S.who=$('#d-who').value.trim();save();$('#d-note').value='';
+  $('#d-title').textContent=D.pin?'Casa '+lab:(lab||'Marca');renderDHist();renderAll();
+}
+$('#d-nec').onclick=()=>quick('nec');$('#d-ok').onclick=()=>quick('ok');
+$('#d-close').onclick=()=>$('#dlg').close();
+$('#d-pin').onclick=()=>{if(!confirm('¿Eliminar esta marca y sus registros?'))return;
+  S.records.filter(r=>r.m==M&&r.sp==D.sp).forEach(r=>delRec(r.id));S.deleted['pin'+D.pin.id]=Date.now();S.pins[M]=S.pins[M].filter(p=>'P|'+p.id!=D.sp);save();$('#dlg').close();renderAll()};
+
+// ---------- Hoja de registro (se genera sola desde las marcas del mapa) ----------
+function rows(){
+  const spots={};
+  S.records.filter(r=>r.m==M&&(!$('#h-cycle')||$('#h-cycle').value=='a'||r.ts>=cyc(M))).forEach(r=>(spots[r.sp]=spots[r.sp]||[]).push(r));
+  let list=Object.entries(spots).map(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);const pin=sp.startsWith('P|')?(S.pins[M]||[]).find(p=>'P|'+p.id==sp):null;
+    return {sp,pin,label:pin?pin.label:rs[rs.length-1].label,rs,last:rs[rs.length-1],nec:rs.filter(x=>x.r=='nec').length}});
+  if($('#h-res').value)list=list.filter(x=>x.last.r==$('#h-res').value);
+  return list.sort((a,b)=>String(a.label).localeCompare(String(b.label),'es',{numeric:true}));
+}
+const vis=(x,i)=>x.rs[i]?`${fmt(x.rs[i].date)} ${x.rs[i].r=='ok'?'✓':'NEC'}`:'';
+function renderHoja(){
+  const l=rows();
+  $('#h-empty').classList.toggle('hide',!!l.length);
+  $('#h-body').innerHTML=l.map(x=>`<tr data-sp="${esc(x.sp)}" style="cursor:pointer"><td><b>${esc(x.label||'•')}</b></td><td><span class="pill" style="background:var(--${x.last.r=='ok'?'ok':'nec'})">${RN[x.last.r]}</span></td><td>${x.nec}</td><td>${vis(x,0)}</td><td>${vis(x,1)}</td><td>${vis(x,2)}</td><td>${esc(x.last.who)}</td><td>${esc(x.last.note)}</td></tr>`).join('');
+}
+$('#h-body').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const x=rows().find(r=>r.sp==tr.dataset.sp);if(x)openDlg({sp:x.sp,label:x.label,pin:x.pin||undefined})};
+['#h-res','#h-cycle'].forEach(q=>$(q).onchange=renderHoja);
+$('#b-print').onclick=()=>{
+  const m=mapById(M),l=rows();
+  $('#printArea').innerHTML=`<h1 style="margin:0">${m.num?'Territorio '+m.num+' – ':''}${esc(m.name)} · Hoja de registro</h1><p>Impreso: ${new Date().toLocaleDateString('es')}</p><table><thead><tr><th>Casa</th><th>Resultado</th><th>No en casa</th><th>1.ª visita</th><th>2.ª visita</th><th>3.ª visita</th><th>Publicador</th><th>Nota</th></tr></thead><tbody>`+
+  l.map(x=>`<tr><td><b>${esc(x.label)}</b></td><td>${RN[x.last.r]}</td><td>${x.nec}</td><td>${vis(x,0)}</td><td>${vis(x,1)}</td><td>${vis(x,2)}</td><td>${esc(x.last.who)}</td><td>${esc(x.last.note)}</td></tr>`).join('')+'</tbody></table>';
+  window.print();
+};
+
+// ---------- Ciclo / datos ----------
+$('#b-cycle').onclick=()=>{if(confirm('¿Iniciar un nuevo ciclo en este mapa? Las marcas se limpian; el historial se conserva.')){S.cycle[M]=Date.now();save();renderAll()}};
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('#b-json').onclick=()=>dl('respaldo-mapas-'+today()+'.json',JSON.stringify(S),'application/json');
+$('#b-csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  dl('registros-'+today()+'.csv','\ufeff'+['Fecha,Mapa,Nº,Casa,Resultado,Publicador,Nota',...S.records.map(r=>{const m=mapById(r.m);return [r.date,m?.name,m?.num,r.label,RN[r.r],r.who,r.note].map(q).join(',')})].join('\n'),'text/csv')};
+$('#b-imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.records||!d.pins)throw 0;if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){S=Object.assign(fresh(),d);save();renderAll()}}catch(_){alert('Archivo no válido.')}};r.readAsText(f);e.target.value=''};
+$('#b-reset').onclick=()=>{if(confirm('¿Borrar TODOS los datos de TODOS los mapas? '+(SY.url?'Esto también los borrará de Google Drive para todos. ':'')+'No se puede deshacer.')){const old=S;S=fresh();old.records.forEach(r=>S.deleted[String(r.id)]=Date.now());Object.values(old.pins).flat().forEach(p=>S.deleted['pin'+p.id]=Date.now());Object.assign(S.cycle,old.cycle);Object.keys(old.cfg).forEach(k=>{S.cfg[k]=old.cfg[k]});save();renderAll()}};
+
+
+// ---------- Sincronización con Google Drive (Apps Script) ----------
+const SKEY='gestion-mapas-sync';
+const DEFAULT_SYNC={url:'',key:''};   // opcional: pega aquí la URL y clave para que todos las tengan ya puestas
+let SY=Object.assign({},DEFAULT_SYNC,JSON.parse(localStorage.getItem(SKEY)||'{}'));
+function delRec(id){S.deleted[String(id)]=Date.now();S.records=S.records.filter(r=>String(r.id)!=String(id))}
+function mergeState(a,b){
+  const E=()=>({cycle:{},cfg:{},cfgTs:{},pins:{},records:[],deleted:{}});
+  a=Object.assign(E(),a);b=Object.assign(E(),b);
+  const deleted=Object.assign({},a.deleted,b.deleted),rec={};
+  a.records.concat(b.records).forEach(r=>{if(!deleted[String(r.id)])rec[String(r.id)]=r});
+  const pins={};
+  new Set([...Object.keys(a.pins),...Object.keys(b.pins)]).forEach(m=>{const mp={};
+    (a.pins[m]||[]).concat(b.pins[m]||[]).forEach(p=>{if(deleted['pin'+p.id])return;const o=mp[String(p.id)];if(!o||(p.u||0)>=(o.u||0))mp[String(p.id)]=p});
+    pins[m]=Object.values(mp)});
+  const cycle={},cfg={},cfgTs={};
+  new Set([...Object.keys(a.cycle),...Object.keys(b.cycle)]).forEach(m=>cycle[m]=Math.max(a.cycle[m]||0,b.cycle[m]||0));
+  new Set([...Object.keys(a.cfg),...Object.keys(b.cfg)]).forEach(m=>{const ta=a.cfgTs[m]||0,tb=b.cfgTs[m]||0;cfg[m]=tb>ta?b.cfg[m]:(a.cfg[m]||b.cfg[m]);cfgTs[m]=Math.max(ta,tb)});
+  return {cycle,cfg,cfgTs,pins,records:Object.values(rec),deleted};
+}
+let syncT=null,syncing=false,syncAgain=false,syncMsg='';
+function setSync(t){syncMsg=t;$('#sync').textContent=t}
+function scheduleSync(){if(!SY.url)return;clearTimeout(syncT);setSync('☁ Cambios pendientes…');syncT=setTimeout(()=>sync(),1500)}
+async function sync(manual){
+  if(!SY.url){if(manual)alert('Primero configura la sincronización en el menú de mapas (URL y clave).');return false}
+  if(syncing){syncAgain=true;return false}
+  syncing=true;setSync('☁ Sincronizando…');
+  try{
+    const {who,...local}=S;
+    const res=await fetch(SY.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({clave:SY.key,state:local})});
+    const j=await res.json();
+    if(!j.ok)throw new Error(j.error==='clave'?'Clave incorrecta':'Error del servidor');
+    S=Object.assign(fresh(),mergeState(local,j.state),{who});
+    localStorage.setItem(KEY,JSON.stringify(S));
+    setSync('☁ Sincronizado '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}));
+    if(!$('#dlg').hasAttribute('open'))renderAll();
+    return true;
+  }catch(e){const m=e.message==='Clave incorrecta'?'⚠ Clave incorrecta':(e instanceof SyntaxError?'⚠ La URL no es del servidor (revisa que termine en /exec y el acceso sea «Cualquier persona»)':'⚠ Sin conexión o URL/acceso incorrecto');setSync(m);if(manual)alert('No se pudo sincronizar.\n'+m.replace('⚠ ','')+'\n\nPrueba abrir la URL en el navegador: debe mostrar {"ok":false,"error":"clave"}.');return false}
+  finally{syncing=false;if(syncAgain){syncAgain=false;scheduleSync()}}
+}
+$('#sync').onclick=()=>sync(true);
+document.querySelectorAll('.finish').forEach(b=>b.onclick=async()=>{
+  if(!SY.url){alert('Los registros quedaron guardados en este dispositivo. Para subirlos a Google Drive configura la sincronización en el menú.');return}
+  b.disabled=true;const ok=await sync(true);b.disabled=false;
+  if(ok){alert('✔ Cambios subidos a Google Drive.');location.hash=''}
+});
+$('#s-url').value=SY.url;$('#s-key').value=SY.key;
+$('#s-save').onclick=async()=>{const u=$('#s-url').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(u)){alert('La URL debe empezar con https://script.google.com/macros/s/ y terminar en /exec (no uses la que termina en /dev ni el ID de implementación).');return}SY={url:u,key:$('#s-key').value};localStorage.setItem(SKEY,JSON.stringify(SY));if(await sync(true))alert('Conectado con Google Drive.')};
+$('#s-off').onclick=()=>{SY={url:'',key:''};localStorage.setItem(SKEY,'{}');$('#s-url').value='';$('#s-key').value='';setSync('☁ No conectado')};
+window.addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+setInterval(()=>{if(!document.hidden&&SY.url)sync()},60000);
+
+
+// ---------- Compatibilidad móvil ----------
+(function(){const d=document.querySelector('#dlg');if(typeof d.showModal!=='function'){d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open')}})();
+const ZL=[1,1.5,2,3,4];let zi=window.innerWidth<700?1:0;
+function applyZoom(){const z=ZL[zi],w=$('#mapwrap');w.style.width=(z*100)+'%';w.style.maxWidth=(z*900)+'px';$('#z-val').textContent=Math.round(z*100)+'%'}
+$('#z-in').onclick=()=>{zi=Math.min(ZL.length-1,zi+1);applyZoom()};
+$('#z-out').onclick=()=>{zi=Math.max(0,zi-1);applyZoom()};
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+function renderAll(){
+  if(!M){renderMenu();return}
+  renderMap();renderHoja();
+}
+route();
+setSync(SY.url?'☁ …':'☁ No conectado');if(SY.url)sync();
+</script>
+</body>
+</html>
