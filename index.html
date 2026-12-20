@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5fa8">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mapas">
@@ -25,6 +25,7 @@ main{padding-bottom:calc(14px + env(safe-area-inset-bottom))!important}
 .btn{min-height:42px}
 dialog{max-height:92vh;overflow:auto}
 dialog:not([open]){display:none}
+#dlgAdmin[open]{z-index:60}
 dialog[open]{position:fixed;inset:0;margin:auto;z-index:50}
 @media(max-width:600px){main{padding:10px}.card{padding:10px}header h1{font-size:16px}th,td{padding:5px 6px}}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
@@ -66,7 +67,7 @@ label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
 input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
 .btn{border:0;background:var(--pri);color:#fff;padding:9px 14px;border-radius:8px;font:inherit;cursor:pointer}
-.btn.sec{background:#e7ebf3;color:var(--ink)}.btn.nec{background:var(--nec)}.btn.ok{background:var(--ok)}.btn.del{background:#c0392b}
+.btn.sec{background:#e7ebf3;color:var(--ink)}.btn.nec{background:var(--nec)}.btn.ok{background:var(--ok)}.btn.del{background:#c0392b;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .chip{position:relative;border:1px solid #3b6aa5;background:#fff;border-radius:8px;min-height:46px;font:700 15px system-ui;cursor:pointer;color:var(--ink)}
@@ -84,6 +85,50 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
 .syncb{font-size:12px;background:#ffffff26;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
 #printArea{display:none}#printArea td{height:26px}#printArea h2{margin:14px 0 4px}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea .brk{page-break-before:always}body{background:#fff}}
+/* ===== Tema del hub ===== */
+:root{--pri:#4a6da7;--pri-d:#2f4b7c;--bg:#f1f4f9;--line:#dde3ee}
+body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:rgba(255,255,255,.94)!important;color:var(--pri-d)!important;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #1b2a4a0f}
+header h1{color:var(--pri-d);font-weight:700;letter-spacing:.2px}
+header button,.syncb{background:#e9eef7!important;color:var(--pri-d)!important;font-weight:600}
+nav{background:#fff;box-shadow:0 1px 0 var(--line)}
+.card{border-radius:16px;border:0;box-shadow:0 2px 10px #1b2a4a10}
+.stat{border:0;border-radius:14px;box-shadow:0 2px 8px #1b2a4a10}.stat b{color:var(--pri-d)}
+.btn{border-radius:10px}dialog{border-radius:18px}
+.hero{border-radius:20px;color:#fff;background:linear-gradient(135deg,#2a4474 0%,#4a6da7 58%,#86a5d6 100%);padding:30px 26px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px #2f4b7c40}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffffff33,#ffffff00 70%)}
+.hero:after{content:"";position:absolute;left:35%;bottom:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#ffffff1f,#ffffff00 70%)}
+.hero-in{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.hero h2{font:700 32px/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px;color:#fff}
+.hero p{margin:0 0 18px;opacity:.92;font-size:15px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+.hero-stats div{background:#ffffff26;border:1px solid #ffffff33;border-radius:14px;padding:8px 14px;min-width:88px}
+.hero-stats b{display:block;font-size:22px;line-height:1.1}.hero-stats span{font-size:12px;opacity:.92}
+.searchbox{position:relative;max-width:520px;margin:0 0 4px}
+.searchbox>span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.6;pointer-events:none}
+.searchbox .search{max-width:none;width:100%;margin:0;padding:13px 16px 13px 44px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 10px #1b2a4a0d}
+.searchbox .search:focus{outline:2px solid var(--pri);border-color:transparent}
+h3.grp{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font:700 21px/1.2 Georgia,"Times New Roman",serif;color:var(--pri-d)}
+h3.grp:after{content:"";flex:1;height:1px;background:var(--line)}
+h3.grp small{font:600 12px system-ui,sans-serif;background:#e3eaf6;color:var(--pri-d);border-radius:999px;padding:2px 9px}
+.menu{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
+.mc{border:0;border-radius:16px;box-shadow:0 2px 10px #1b2a4a14;transition:transform .18s,box-shadow .18s;background:#fff}
+.mc:hover{transform:translateY(-4px);box-shadow:0 12px 26px #1b2a4a26;border:0}
+.mc:active{transform:scale(.98)}
+.mc .th{position:relative;height:150px;background:#e9eef7}
+.mc .th:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,#10203f66)}
+.mc .th img{transition:transform .4s}.mc:hover .th img{transform:scale(1.06)}
+.mc .num{position:absolute;left:10px;top:10px;z-index:2;margin:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:#fff;color:var(--pri-d);box-shadow:0 2px 8px #0003}
+.mc .tx{padding:11px 12px 13px}.mc .tx b{font-size:15px;color:#23262d}
+.meta{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:12px;color:var(--mut)}
+.meta .d{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#23262d}
+.meta .d:before{content:"";width:8px;height:8px;border-radius:50%}
+.meta .d.nec:before{background:var(--nec)}.meta .d.ok:before{background:var(--ok)}
+.pbar{height:5px;border-radius:5px;background:#e6ebf4;margin-top:9px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#22a06b,#4cc791)}
+@media(max-width:600px){.hero{padding:22px 18px;border-radius:16px}.hero h2{font-size:26px}.menu{grid-template-columns:repeat(2,1fr);gap:12px}.mc .th{height:128px}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hero-stats div{min-width:0;padding:8px 6px;text-align:center}.hero-stats b{font-size:18px}.hero-stats span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.mc,.mc .th img{transition:none}}
 </style>
 </head>
 <body>
@@ -95,8 +140,13 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
 
 <!-- MENÚ -->
 <main id="menuView">
-  <p class="tip" style="font-size:15px">Selecciona el mapa que vas a predicar:</p>
-  <input class="search" id="q" placeholder="Buscar por nombre o número…">
+  <section class="hero"><div class="hero-in">
+    <span class="eyebrow">Territorio de predicación</span>
+    <h2>Mapas de predicación</h2>
+    <p>Selecciona el mapa que vas a predicar.</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div></section>
+  <div class="searchbox"><span aria-hidden="true">🔍</span><input class="search" id="q" placeholder="Buscar por nombre o número…" autocomplete="off"></div>
   <div id="menu"></div>
   <div class="card" style="margin-top:20px">
     <h2>☁ Sincronización con Google Drive</h2>
@@ -110,13 +160,18 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
   <div class="card">
     <h2>Datos generales</h2>
     <div class="btns">
-      <button class="btn sec" id="b-csv">Exportar todos los registros (CSV)</button>
+      <button class="btn" id="b-csv">⬇ Exportar resumen por territorio (CSV)</button>
+      <button class="btn sec" id="b-csv2">Exportar detalle de registros (CSV)</button>
       <button class="btn sec" id="b-json">Respaldo completo (JSON)</button>
       <button class="btn sec" id="b-imp">Importar respaldo</button>
-      <button class="btn del" id="b-reset">Borrar todo</button>
       <input type="file" id="file" accept=".json" hidden>
     </div>
     <p class="tip">Los datos se guardan en este navegador. Usa el respaldo JSON para pasarlos a otro dispositivo.</p>
+  </div>
+  <div class="card" style="border-color:#e3b0aa">
+    <h2 style="font-size:15px">Limpiar todos los mapas</h2>
+    <p class="tip">Borra las marcas y registros de los 50 mapas para todos los usuarios. Requiere usuario y contraseña.</p>
+    <button class="btn del" id="b-reset">¿Desea limpiar todos los mapas?</button>
   </div>
 </main>
 
@@ -130,7 +185,7 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
   <section id="mapa" class="tab on">
     <div class="stats" id="stats"></div>
     <div class="card">
-      <p class="tip">👆 <b>Toca la casa en el mapa</b> (el recuadro con su número) y elige «No en casa» (se pone <span style="color:var(--nec)"><b>naranja</b></span>) o «Atendido» (se pone <span style="color:var(--ok)"><b>verde</b></span>). La hoja de registro se actualiza sola. Si un número no se deja tocar, toca el lugar vacío y escribe el número de casa.</p>
+      <p class="tip">👆 <b>Toca la casa en el mapa</b> (el recuadro con su número) y elige «No en casa» (se pone <span style="color:var(--nec)"><b>naranja</b></span>) o «En casa» (se pone <span style="color:var(--ok)"><b>verde</b></span>). La hoja de registro se actualiza sola. Si un número no se deja tocar, toca el lugar vacío y escribe el número de casa.</p>
       <div class="pages" id="pages"></div>
       <div class="zoom"><button class="btn sec" id="z-out" aria-label="Alejar">−</button><span id="z-val">100%</span><button class="btn sec" id="z-in" aria-label="Acercar">+</button></div>
       <div id="mapscroll"><div class="mapwrap" id="mapwrap"></div></div>
@@ -144,7 +199,7 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
       <h2>Hoja de registro</h2>
       <p class="tip">Se llena sola: cada casa que se marca en el mapa aparece aquí al instante. Toca una fila para ver su historial o agregar otra visita.</p>
       <div class="form">
-        <div><label>Resultado</label><select id="h-res"><option value="">Todos</option><option value="nec">No en casa</option><option value="ok">Atendido</option></select></div>
+        <div><label>Resultado</label><select id="h-res"><option value="">Todos</option><option value="nec">No en casa</option><option value="ok">En casa</option></select></div>
         <div><label>Ver</label><select id="h-cycle"><option value="c">Ciclo actual</option><option value="a">Todo el historial</option></select></div>
       </div>
       <div style="overflow:auto"><table><thead><tr><th>Casa</th><th>Resultado</th><th>No en casa</th><th>1.ª visita</th><th>2.ª visita</th><th>3.ª visita</th><th>Publicador</th><th>Nota</th></tr></thead><tbody id="h-body"></tbody></table></div>
@@ -152,6 +207,12 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
       <div class="btns"><button class="btn ok finish">✔ Terminé – subir cambios</button><button class="btn sec" id="b-print">🖨️ Imprimir hoja</button></div>
     </div>
   </section>
+  <div class="card" id="clearbox" style="border-color:#e3b0aa">
+    <h2 style="font-size:15px">Limpiar este mapa</h2>
+    <p class="tip">Borra todas las marcas y registros de este mapa para todos los usuarios. Requiere usuario y contraseña.</p>
+    <button class="btn del" id="b-clear">¿Desea limpiar el mapa?</button>
+    <button class="btn sec" id="b-total" style="margin-left:8px">Editar total de casas</button>
+  </div>
 </main>
 </div>
 
@@ -164,9 +225,20 @@ dialog::backdrop{background:#0006}dialog h3{margin:0 0 4px}
     <div><label>Publicador</label><input id="d-who"></div>
     <div style="grid-column:1/-1"><label>Nota</label><input id="d-note"></div>
   </div>
-  <div class="btns"><button class="btn nec" id="d-nec">No en casa</button><button class="btn ok" id="d-ok">Atendido</button></div>
+  <div class="btns"><button class="btn nec" id="d-nec">No en casa</button><button class="btn ok" id="d-ok">En casa</button></div>
   <div class="hist" id="d-hist"></div>
   <div class="btns" style="justify-content:space-between"><button class="btn del hide" id="d-pin">Eliminar marca</button><button class="btn sec" id="d-close">Cerrar</button></div>
+</dialog>
+<dialog id="dlgAdmin">
+  <h3>Acceso requerido</h3>
+  <div id="a-msg" class="tip"></div>
+  <form id="a-form" autocomplete="off">
+    <div class="form" style="grid-template-columns:1fr">
+      <div><label>Usuario</label><input id="a-user" autocomplete="off" autocapitalize="off" autocorrect="off"></div>
+      <div><label>Contraseña</label><input id="a-pass" type="password" autocomplete="new-password"></div>
+    </div>
+    <div class="btns" style="justify-content:flex-end"><button type="button" class="btn sec" id="a-cancel">Cancelar</button><button type="submit" class="btn del">Confirmar</button></div>
+  </form>
 </dialog>
 <div id="printArea"></div>
 
@@ -184,13 +256,16 @@ const fmt=d=>d?d.split('-').reverse().join('/'):'';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mapById=id=>MAPS.find(m=>m.id==id);
 const cyc=m=>S.cycle[m]||0;
-const RN={nec:'No en casa',ok:'Atendido'};
+const RN={nec:'No en casa',ok:'En casa'};
 let M=null, page=0;
 
 function status(m,sp){
   const r=S.records.filter(x=>x.m==m&&x.sp==sp&&x.ts>=cyc(m)).sort((a,b)=>a.ts-b.ts);
-  return {s:r.length?r[r.length-1].r:'',nec:r.filter(x=>x.r=='nec').length,recs:r};
+  return {s:r.some(x=>x.r=='ok')?'ok':(r.length?'nec':''),nec:r.filter(x=>x.r=='nec').length,recs:r};
 }
+function totalOf(id){const mp=mapById(id),c=S.cfg&&S.cfg[id];
+  if(c&&typeof c.total==='number')return {n:c.total,manual:true};
+  return {n:(mp.nums||[]).reduce((a,l)=>a+l.length,0),manual:false}}
 function counts(m){
   const spots={};S.records.filter(r=>r.m==m&&r.ts>=cyc(m)).forEach(r=>spots[r.sp]=1);
   let nec=0,ok=0;Object.keys(spots).forEach(sp=>{const s=status(m,sp).s;s=='nec'?nec++:ok++});
@@ -201,9 +276,10 @@ function counts(m){
 function renderMenu(){
   const q=$('#q').value.trim().toLowerCase();
   const list=MAPS.filter(m=>!q||(m.name+' '+m.num).toLowerCase().includes(q));
-  const card=m=>{const c=counts(m.id);return `<button class="mc" data-id="${m.id}"><div class="th"><img loading="lazy" src="${m.imgs[0]}" alt=""></div><div class="tx"><b>${m.num?`<span class="num">${m.num}</span>`:''}${esc(m.name)}</b><span>${c.nec} no en casa · ${c.ok} atendidos</span></div></button>`};
+  $('#heroStats').innerHTML=[[MAPS.length,'mapas en total'],[MAPS.filter(m=>m.num).length,'territorios'],[MAPS.filter(m=>!m.num).length,'negocios']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const card=m=>{const c=counts(m.id),t=totalOf(m.id).n,pct=t?Math.min(100,Math.round(c.ok/t*100)):0;return `<button class="mc" data-id="${m.id}"><div class="th"><img loading="lazy" src="${m.imgs[0]}" alt="">${m.num?`<span class="num">${m.num}</span>`:''}</div><div class="tx"><b>${esc(m.name)}</b><div class="meta"><span>${t} casas</span><span class="d nec" title="No en casa">${c.nec}</span><span class="d ok" title="En casa">${c.ok}</span></div><div class="pbar"><i style="width:${pct}%"></i></div></div></button>`};
   const t=list.filter(m=>m.num), n=list.filter(m=>!m.num);
-  $('#menu').innerHTML=(t.length?`<h3 class="grp">Territorios</h3><div class="menu">${t.map(card).join('')}</div>`:'')+(n.length?`<h3 class="grp">Negocios</h3><div class="menu">${n.map(card).join('')}</div>`:'')||'<p class="tip">Sin resultados.</p>';
+  $('#menu').innerHTML=(t.length?`<h3 class="grp">Territorios <small>${t.length}</small></h3><div class="menu">${t.map(card).join('')}</div>`:'')+(n.length?`<h3 class="grp">Negocios <small>${n.length}</small></h3><div class="menu">${n.map(card).join('')}</div>`:'')||'<p class="tip">Sin resultados.</p>';
 }
 $('#q').oninput=renderMenu;
 $('#menu').onclick=e=>{const b=e.target.closest('.mc');if(b)location.hash='m'+b.dataset.id};
@@ -225,7 +301,7 @@ $('#nav').onclick=e=>{const t=e.target.dataset.t;if(t){setTab(t);renderAll()}};
 // ---------- Mapa con marcas ----------
 function renderMap(){
   const m=mapById(M);const c=counts(M);
-  $('#stats').innerHTML=[['No en casa',c.nec],['Atendidos',c.ok],['Total marcados',c.nec+c.ok]].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('');
+  const T=totalOf(M);$('#stats').innerHTML=[['Total de casas'+(T.manual?'':' (aprox.)'),T.n],['Pendientes',Math.max(0,T.n-c.nec-c.ok)],['No en casa',c.nec],['En casa',c.ok]].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('');
   $('#pages').innerHTML=m.imgs.length>1?m.imgs.map((_,i)=>`<button class="btn ${i==page?'':'sec'}" data-p="${i}">Parte ${i+1}</button>`).join(''):'';
   const pins=(S.pins[M]||[]).filter(p=>p.i==page).map(p=>{const st=status(M,'P|'+p.id);if(!st.s)return '';
     return `<div class="pin ${st.s}" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%">${esc(p.label||'•')}${st.nec>1?' ×'+st.nec:''}</div>`}).join('');
@@ -264,9 +340,15 @@ function renderDHist(){
   const rs=D.sp?S.records.filter(x=>x.m==M&&x.sp==D.sp).sort((a,b)=>b.ts-a.ts):[];
   $('#d-hist').innerHTML=rs.length?rs.map(r=>`<div><span><span class="pill" style="background:var(--${r.r=='ok'?'ok':'nec'})">${RN[r.r]}</span> ${fmt(r.date)} ${esc(r.who)} ${esc(r.note)}${r.ts<cyc(M)?' <i>(ciclo anterior)</i>':''}</span><a data-del="${r.id}">borrar</a></div>`).join(''):'<div class="tip">Sin registros.</div>';
 }
-$('#d-hist').onclick=e=>{const id=e.target.dataset.del;if(id){delRec(id);save();renderDHist();renderAll()}};
+const sameDay=ts=>new Date(ts).toDateString()===new Date().toDateString();
+$('#d-hist').onclick=e=>{const id=e.target.dataset.del;if(!id)return;
+  const r=S.records.find(x=>String(x.id)===String(id));
+  const go=()=>{delRec(id);save();renderDHist();renderAll()};
+  if(!r||sameDay(r.ts))go();
+  else askAdmin('Este registro es de otro día ('+fmt(r.date)+'). Solo se puede borrar el mismo día; para borrarlo ingresa usuario y contraseña.',go)};
 function addRec(sp,label,r,date,who,note){S.records.push({id:Date.now()+Math.random(),m:M,sp,label,r,date,who,note,ts:Date.now()})}
 function quick(r){
+  if(r=='nec'&&D.sp&&status(M,D.sp).s=='ok'){alert('Esta casa ya fue marcada «En casa» (verde). No se puede volver a «No en casa».');return}
   const label=$('#d-label').value.trim();
   if((D.sp==null||D.pin||D.ask)&&!label){alert('Escribe el número de casa.');$('#d-label').focus();return}
   if(D.sp==null){const id=Date.now();(S.pins[M]=S.pins[M]||[]).push({id,label,u:Date.now(),...D.xy});D.sp='P|'+id;D.pin=S.pins[M][(S.pins[M]).length-1];D.xy=null;$('#d-pin').classList.remove('hide')}
@@ -278,15 +360,17 @@ function quick(r){
 }
 $('#d-nec').onclick=()=>quick('nec');$('#d-ok').onclick=()=>quick('ok');
 $('#d-close').onclick=()=>$('#dlg').close();
-$('#d-pin').onclick=()=>{if(!confirm('¿Eliminar esta marca y sus registros?'))return;
-  S.records.filter(r=>r.m==M&&r.sp==D.sp).forEach(r=>delRec(r.id));S.deleted['pin'+D.pin.id]=Date.now();S.pins[M]=S.pins[M].filter(p=>'P|'+p.id!=D.sp);save();$('#dlg').close();renderAll()};
+$('#d-pin').onclick=()=>{
+  const go=()=>{S.records.filter(r=>r.m==M&&r.sp==D.sp).forEach(r=>delRec(r.id));S.deleted['pin'+D.pin.id]=Date.now();S.pins[M]=S.pins[M].filter(p=>'P|'+p.id!=D.sp);save();$('#dlg').close();renderAll()};
+  if(S.records.some(r=>r.m==M&&r.sp==D.sp&&!sameDay(r.ts)))askAdmin('Esta marca tiene registros de otro día. Solo se puede eliminar el mismo día; para eliminarla ingresa usuario y contraseña.',go);
+  else if(confirm('¿Eliminar esta marca y sus registros?'))go()};
 
 // ---------- Hoja de registro (se genera sola desde las marcas del mapa) ----------
 function rows(){
   const spots={};
   S.records.filter(r=>r.m==M&&(!$('#h-cycle')||$('#h-cycle').value=='a'||r.ts>=cyc(M))).forEach(r=>(spots[r.sp]=spots[r.sp]||[]).push(r));
   let list=Object.entries(spots).map(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);const pin=sp.startsWith('P|')?(S.pins[M]||[]).find(p=>'P|'+p.id==sp):null;
-    return {sp,pin,label:pin?pin.label:rs[rs.length-1].label,rs,last:rs[rs.length-1],nec:rs.filter(x=>x.r=='nec').length}});
+    return {sp,pin,label:pin?pin.label:rs[rs.length-1].label,rs,last:rs.slice().reverse().find(x=>x.r=='ok')||rs[rs.length-1],nec:rs.filter(x=>x.r=='nec').length}});
   if($('#h-res').value)list=list.filter(x=>x.last.r==$('#h-res').value);
   return list.sort((a,b)=>String(a.label).localeCompare(String(b.label),'es',{numeric:true}));
 }
@@ -306,14 +390,27 @@ $('#b-print').onclick=()=>{
 };
 
 // ---------- Ciclo / datos ----------
-$('#b-cycle').onclick=()=>{if(confirm('¿Iniciar un nuevo ciclo en este mapa? Las marcas se limpian; el historial se conserva.')){S.cycle[M]=Date.now();save();renderAll()}};
+$('#b-cycle').onclick=()=>askAdmin('Iniciar un nuevo ciclo en este mapa: las marcas se limpian y el historial se conserva.',()=>{S.cycle[M]=Date.now();save();renderAll()});
 function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 $('#b-json').onclick=()=>dl('respaldo-mapas-'+today()+'.json',JSON.stringify(S),'application/json');
-$('#b-csv').onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  dl('registros-'+today()+'.csv','\ufeff'+['Fecha,Mapa,Nº,Casa,Resultado,Publicador,Nota',...S.records.map(r=>{const m=mapById(r.m);return [r.date,m?.name,m?.num,r.label,RN[r.r],r.who,r.note].map(q).join(',')})].join('\n'),'text/csv')};
+const csvQ=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function houseLabel(m,sp,rs){if(sp.startsWith('P|')){const p=(S.pins[m]||[]).find(x=>'P|'+x.id==sp);if(p&&p.label)return p.label}
+  return String(rs[rs.length-1].label||'').replace(/^Casa /,'')||'s/n'}
+$('#b-csv').onclick=()=>{
+  const head=['Nº','Territorio','Total de casas','En casa','No en casa','Pendientes','Casas en casa','Casas no en casa'];
+  const rows=MAPS.map(m=>{const by={};S.records.filter(r=>r.m==m.id&&r.ts>=cyc(m.id)).forEach(r=>(by[r.sp]=by[r.sp]||[]).push(r));
+    const ok=[],nec=[];Object.entries(by).forEach(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);(status(m.id,sp).s=='ok'?ok:nec).push(houseLabel(m.id,sp,rs))});
+    const cmp=(a,b)=>a.localeCompare(b,'es',{numeric:true});ok.sort(cmp);nec.sort(cmp);
+    const T=totalOf(m.id).n;return {m,T,ok,nec,pend:Math.max(0,T-ok.length-nec.length)}});
+  const line=a=>a.map(csvQ).join(';');
+  const tot=rows.reduce((a,r)=>({T:a.T+r.T,ok:a.ok+r.ok.length,nec:a.nec+r.nec.length,pend:a.pend+r.pend}),{T:0,ok:0,nec:0,pend:0});
+  const out=[line(head),...rows.map(r=>line([r.m.num||'',r.m.name,r.T,r.ok.length,r.nec.length,r.pend,r.ok.join(', '),r.nec.join(', ')])),line(['','TOTAL',tot.T,tot.ok,tot.nec,tot.pend,'',''])];
+  dl('resumen-territorios-'+today()+'.csv','\ufeff'+out.join('\r\n'),'text/csv')};
+$('#b-csv2').onclick=()=>{
+  dl('detalle-registros-'+today()+'.csv','\ufeff'+['Fecha;Territorio;Nº;Casa;Resultado;Publicador;Nota',...S.records.map(r=>{const m=mapById(r.m);return [r.date,m?.name,m?.num,r.label,RN[r.r],r.who,r.note].map(csvQ).join(';')})].join('\r\n'),'text/csv')};
 $('#b-imp').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.records||!d.pins)throw 0;if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){S=Object.assign(fresh(),d);save();renderAll()}}catch(_){alert('Archivo no válido.')}};r.readAsText(f);e.target.value=''};
-$('#b-reset').onclick=()=>{if(confirm('¿Borrar TODOS los datos de TODOS los mapas? '+(SY.url?'Esto también los borrará de Google Drive para todos. ':'')+'No se puede deshacer.')){const old=S;S=fresh();old.records.forEach(r=>S.deleted[String(r.id)]=Date.now());Object.values(old.pins).flat().forEach(p=>S.deleted['pin'+p.id]=Date.now());Object.assign(S.cycle,old.cycle);Object.keys(old.cfg).forEach(k=>{S.cfg[k]=old.cfg[k]});save();renderAll()}};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.records||!d.pins)throw 0;askAdmin('Importar este respaldo reemplazará los datos actuales.',()=>{S=Object.assign(fresh(),d);save();renderAll()})}catch(_){alert('Archivo no válido.')}};r.readAsText(f);e.target.value=''};
+$('#b-reset').onclick=()=>askAdmin('¿Borrar TODOS los datos de TODOS los mapas? '+(SY.url?'Esto también los borrará de Google Drive para todos. ':'')+'No se puede deshacer.',()=>{const old=S;S=fresh();old.records.forEach(r=>S.deleted[String(r.id)]=Date.now());Object.values(old.pins).flat().forEach(p=>S.deleted['pin'+p.id]=Date.now());Object.assign(S.cycle,old.cycle);Object.keys(old.cfg).forEach(k=>{S.cfg[k]=old.cfg[k]});save();renderAll()});
 
 
 // ---------- Sincronización con Google Drive (Apps Script) ----------
@@ -377,6 +474,46 @@ $('#z-in').onclick=()=>{zi=Math.min(ZL.length-1,zi+1);applyZoom()};
 $('#z-out').onclick=()=>{zi=Math.max(0,zi-1);applyZoom()};
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
+function sha256(m){
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n)),K=[],H0=[];let c=2;
+  const isP=n=>{for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+  while(K.length<64){if(isP(c)){if(H0.length<8)H0.push((Math.pow(c,.5)%1)*4294967296|0);K.push((Math.pow(c,1/3)%1)*4294967296|0)}c++}
+  const by=unescape(encodeURIComponent(m)).split('').map(x=>x.charCodeAt(0)),l=by.length*8;
+  by.push(0x80);while(by.length%64!==56)by.push(0);
+  for(let i=7;i>=0;i--)by.push(i>3?0:(l>>>(i*8))&255);
+  const hh=H0.slice(),w=new Array(64);
+  for(let o=0;o<by.length;o+=64){
+    for(let i=0;i<16;i++)w[i]=(by[o+4*i]<<24)|(by[o+4*i+1]<<16)|(by[o+4*i+2]<<8)|by[o+4*i+3];
+    for(let i=16;i<64;i++){const s0=rr(w[i-15],7)^rr(w[i-15],18)^(w[i-15]>>>3),s1=rr(w[i-2],17)^rr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+    let [a,b,c2,d,e,f,g,h]=hh;
+    for(let i=0;i<64;i++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&b)^(a&c2)^(b&c2),t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c2;c2=b;b=a;a=(t1+t2)|0}
+    [a,b,c2,d,e,f,g,h].forEach((v,i)=>hh[i]=(hh[i]+v)|0)}
+  return hh.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+const ADM_HASH='bbbf6bfa570d7eae0b69c7babdf03edb1bbd303eef524621e36bae036a9a4ecd';
+let admFn=null;
+function askAdmin(msg,fn){admFn=fn;$('#a-msg').textContent=msg;$('#a-user').value='';$('#a-pass').value='';$('#dlgAdmin').showModal();setTimeout(()=>$('#a-user').focus(),50)}
+$('#a-cancel').onclick=()=>{admFn=null;$('#dlgAdmin').close()};
+$('#a-form').onsubmit=e=>{e.preventDefault();
+  if(sha256('mapas-lr|'+$('#a-user').value.trim()+'|'+$('#a-pass').value)!==ADM_HASH){$('#a-pass').value='';alert('Usuario o contraseña incorrectos.');return}
+  const f=admFn;admFn=null;$('#dlgAdmin').close();if(f)f()};
+function clearMap(){
+  const now=Date.now();
+  S.records.filter(r=>r.m==M).forEach(r=>S.deleted[String(r.id)]=now);
+  S.records=S.records.filter(r=>r.m!=M);
+  (S.pins[M]||[]).forEach(p=>S.deleted['pin'+p.id]=now);S.pins[M]=[];
+  save();renderAll();alert('Mapa limpiado.')}
+$('#b-total').onclick=()=>askAdmin('Cambiar el total de casas de este mapa.',()=>{
+  const cur=totalOf(M),v=prompt('Total de casas de este mapa (deja vacío para volver al cálculo automático):',cur.manual?cur.n:'');
+  if(v===null)return;const n=parseInt(v,10);
+  if(v.trim()===''){delete S.cfg[M]}else if(isNaN(n)||n<0||n>1000){alert('Escribe un número válido.');return}else{S.cfg[M]={total:n}}
+  S.cfgTs[M]=Date.now();save();renderAll()});
+$('#b-clear').onclick=()=>askAdmin('Se borrarán todas las marcas y registros de este mapa para todos los usuarios. No se puede deshacer.',clearMap);
+
+// Datos generales: solo con usuario y contraseña
+[['#b-csv','Para exportar el resumen por territorio ingresa usuario y contraseña.'],
+ ['#b-csv2','Para exportar el detalle de registros ingresa usuario y contraseña.'],
+ ['#b-json','Para descargar el respaldo completo ingresa usuario y contraseña.']].forEach(([id,msg])=>{const f=$(id).onclick;$(id).onclick=()=>askAdmin(msg,f)});
 function renderAll(){
   if(!M){renderMenu();return}
   renderMap();renderHoja();
