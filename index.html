@@ -509,12 +509,12 @@ $('#b-total').onclick=()=>askAdmin('Cambiar el total de casas de este mapa.',()=
   if(v.trim()===''){delete S.cfg[M]}else if(isNaN(n)||n<0||n>1000){alert('Escribe un número válido.');return}else{S.cfg[M]={total:n}}
   S.cfgTs[M]=Date.now();save();renderAll()});
 $('#b-wa').onclick=()=>{
+  let who=(S.who||$('#d-who').value||'').trim();if(!who){who=(prompt('Escribe tu nombre (publicador) para el mensaje:')||'').trim();if(!who)return;S.who=who;save()}
   const mp=mapById(M),by={};S.records.filter(r=>r.m==M&&r.ts>=cyc(M)).forEach(r=>(by[r.sp]=by[r.sp]||[]).push(r));
   const g={ok:[],nec:[],mar:[]};Object.entries(by).forEach(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);(g[status(M,sp).s]||g.nec).push(houseLabel(M,sp,rs))});
   const cmp=(a,b)=>a.localeCompare(b,'es',{numeric:true});Object.values(g).forEach(a=>a.sort(cmp));
-  const T=totalOf(M).n,pend=Math.max(0,T-g.ok.length-g.nec.length-g.mar.length);
   const ln=(t,a)=>a.length?`\n${t} (${a.length}): ${a.join(', ')}`:`\n${t} (0)`;
-  const txt=`*${mp.num?'Territorio '+mp.num+' – ':''}${mp.name}*\nFecha: ${fmt(today())}${S.who?'\nPublicador: '+S.who:''}`+ln('✅ En casa',g.ok)+ln('🟠 No en casa',g.nec)+ln('🔴 Marcadas',g.mar)+`\n⏳ Pendientes: ${pend} de ${T}`;
+  const txt=`*${mp.num?'Territorio '+mp.num+' – ':''}${mp.name}*\nFecha: ${fmt(today())}\nPublicador: ${who}`+ln('✅ En casa',g.ok)+ln('🟠 No en casa',g.nec)+ln('🔴 Marcadas',g.mar);
   window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
 $('#b-clear').onclick=()=>askAdmin('Se borrarán todas las marcas y registros de este mapa para todos los usuarios. No se puede deshacer.',clearMap);
 
