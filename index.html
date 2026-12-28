@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <title>Gestión de Mapas</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#cfd6e4;--pri:#1f5fa8;--nec:#f59e0b;--ok:#22a06b}
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2433;--mut:#6b7385;--line:#cfd6e4;--pri:#1f5fa8;--nec:#f59e0b;--mar:#e53935;--ok:#22a06b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 button,.mc,.ov polygon,nav button{touch-action:manipulation}
@@ -59,15 +59,15 @@ nav button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
 .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ov polygon{fill:rgba(0,0,0,0);pointer-events:all;cursor:pointer;mix-blend-mode:multiply}
 .ov polygon:hover{stroke:#1f5fa8;stroke-width:.25}
-.ov polygon.nec{fill:rgba(245,158,11,.75)}.ov polygon.ok{fill:rgba(34,160,107,.7)}
+.ov polygon.nec{fill:rgba(245,158,11,.75)}.ov polygon.ok{fill:rgba(34,160,107,.7)}.ov polygon.mar{fill:rgba(229,57,53,.78)}
 .bg{position:absolute;transform:translate(-50%,-110%);font:700 10px/14px system-ui;color:#fff;background:rgba(0,0,0,.6);border-radius:8px;padding:0 4px;pointer-events:none}
-.pin.nec{background:var(--nec)}.pin.ok{background:var(--ok)}
+.pin.nec{background:var(--nec)}.pin.ok{background:var(--ok)}.pin.mar{background:var(--mar)}
 .pages{display:flex;gap:6px;margin-bottom:8px;justify-content:center}
 label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
 input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
 .btn{border:0;background:var(--pri);color:#fff;padding:9px 14px;border-radius:8px;font:inherit;cursor:pointer}
-.btn.sec{background:#e7ebf3;color:var(--ink)}.btn.nec{background:var(--nec)}.btn.ok{background:var(--ok)}.btn.del{background:#c0392b;color:#fff}
+.btn.sec{background:#e7ebf3;color:var(--ink)}.btn.nec{background:var(--nec)}.btn.ok{background:var(--ok)}.btn.mar{background:var(--mar)}.btn.del{background:#c0392b;color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
 .chip{position:relative;border:1px solid #3b6aa5;background:#fff;border-radius:8px;min-height:46px;font:700 15px system-ui;cursor:pointer;color:var(--ink)}
@@ -185,11 +185,11 @@ h3.grp small{font:600 12px system-ui,sans-serif;background:#e3eaf6;color:var(--p
   <section id="mapa" class="tab on">
     <div class="stats" id="stats"></div>
     <div class="card">
-      <p class="tip">👆 <b>Toca la casa en el mapa</b> (el recuadro con su número) y elige «No en casa» (se pone <span style="color:var(--nec)"><b>naranja</b></span>) o «En casa» (se pone <span style="color:var(--ok)"><b>verde</b></span>). La hoja de registro se actualiza sola. Si un número no se deja tocar, toca el lugar vacío y escribe el número de casa.</p>
+      <p class="tip">👆 <b>Toca la casa en el mapa</b> (el recuadro con su número) y elige «No en casa» (se pone <span style="color:var(--nec)"><b>naranja</b></span>) «Marcada» (se pone <span style="color:var(--mar)"><b>rojo</b></span>) o «En casa» (se pone <span style="color:var(--ok)"><b>verde</b></span>). La hoja de registro se actualiza sola. Si un número no se deja tocar, toca el lugar vacío y escribe el número de casa.</p>
       <div class="pages" id="pages"></div>
       <div class="zoom"><button class="btn sec" id="z-out" aria-label="Alejar">−</button><span id="z-val">100%</span><button class="btn sec" id="z-in" aria-label="Acercar">+</button></div>
       <div id="mapscroll"><div class="mapwrap" id="mapwrap"></div></div>
-      <div class="btns" style="justify-content:center"><button class="btn ok finish">✔ Terminé este mapa – subir cambios</button><button class="btn sec" id="b-cycle">Iniciar nuevo ciclo en este mapa</button></div>
+      <div class="btns" style="justify-content:center"><button class="btn ok finish">✔ Terminé este mapa – subir cambios</button><button class="btn" id="b-wa" style="background:#25d366">📲 Enviar por WhatsApp</button><button class="btn sec" id="b-cycle">Iniciar nuevo ciclo en este mapa</button></div>
       <p class="tip" id="cycleinfo" style="text-align:center"></p>
     </div>
   </section>
@@ -199,7 +199,7 @@ h3.grp small{font:600 12px system-ui,sans-serif;background:#e3eaf6;color:var(--p
       <h2>Hoja de registro</h2>
       <p class="tip">Se llena sola: cada casa que se marca en el mapa aparece aquí al instante. Toca una fila para ver su historial o agregar otra visita.</p>
       <div class="form">
-        <div><label>Resultado</label><select id="h-res"><option value="">Todos</option><option value="nec">No en casa</option><option value="ok">En casa</option></select></div>
+        <div><label>Resultado</label><select id="h-res"><option value="">Todos</option><option value="nec">No en casa</option><option value="ok">En casa</option><option value="mar">Marcada</option></select></div>
         <div><label>Ver</label><select id="h-cycle"><option value="c">Ciclo actual</option><option value="a">Todo el historial</option></select></div>
       </div>
       <div style="overflow:auto"><table><thead><tr><th>Casa</th><th>Resultado</th><th>No en casa</th><th>1.ª visita</th><th>2.ª visita</th><th>3.ª visita</th><th>Publicador</th><th>Nota</th></tr></thead><tbody id="h-body"></tbody></table></div>
@@ -225,7 +225,7 @@ h3.grp small{font:600 12px system-ui,sans-serif;background:#e3eaf6;color:var(--p
     <div><label>Publicador</label><input id="d-who"></div>
     <div style="grid-column:1/-1"><label>Nota</label><input id="d-note"></div>
   </div>
-  <div class="btns"><button class="btn nec" id="d-nec">No en casa</button><button class="btn ok" id="d-ok">En casa</button></div>
+  <div class="btns"><button class="btn nec" id="d-nec">No en casa</button><button class="btn ok" id="d-ok">En casa</button><button class="btn mar" id="d-mar">Marcada</button></div>
   <div class="hist" id="d-hist"></div>
   <div class="btns" style="justify-content:space-between"><button class="btn del hide" id="d-pin">Eliminar marca</button><button class="btn sec" id="d-close">Cerrar</button></div>
 </dialog>
@@ -256,20 +256,20 @@ const fmt=d=>d?d.split('-').reverse().join('/'):'';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mapById=id=>MAPS.find(m=>m.id==id);
 const cyc=m=>S.cycle[m]||0;
-const RN={nec:'No en casa',ok:'En casa'};
+const RN={nec:'No en casa',ok:'En casa',mar:'Marcada'};
 let M=null, page=0;
 
 function status(m,sp){
   const r=S.records.filter(x=>x.m==m&&x.sp==sp&&x.ts>=cyc(m)).sort((a,b)=>a.ts-b.ts);
-  return {s:r.some(x=>x.r=='ok')?'ok':(r.length?'nec':''),nec:r.filter(x=>x.r=='nec').length,recs:r};
+  return {s:r.some(x=>x.r=='ok')?'ok':(r.length?r[r.length-1].r:''),nec:r.filter(x=>x.r=='nec').length,recs:r};
 }
 function totalOf(id){const mp=mapById(id),c=S.cfg&&S.cfg[id];
   if(c&&typeof c.total==='number')return {n:c.total,manual:true};
   return {n:(mp.nums||[]).reduce((a,l)=>a+l.length,0),manual:false}}
 function counts(m){
   const spots={};S.records.filter(r=>r.m==m&&r.ts>=cyc(m)).forEach(r=>spots[r.sp]=1);
-  let nec=0,ok=0;Object.keys(spots).forEach(sp=>{const s=status(m,sp).s;s=='nec'?nec++:ok++});
-  return {nec,ok};
+  let nec=0,ok=0,mar=0;Object.keys(spots).forEach(sp=>{const s=status(m,sp).s;s=='nec'?nec++:s=='mar'?mar++:ok++});
+  return {nec,ok,mar};
 }
 
 // ---------- Menú ----------
@@ -301,13 +301,13 @@ $('#nav').onclick=e=>{const t=e.target.dataset.t;if(t){setTab(t);renderAll()}};
 // ---------- Mapa con marcas ----------
 function renderMap(){
   const m=mapById(M);const c=counts(M);
-  const T=totalOf(M);$('#stats').innerHTML=[['Total de casas'+(T.manual?'':' (aprox.)'),T.n],['Pendientes',Math.max(0,T.n-c.nec-c.ok)],['No en casa',c.nec],['En casa',c.ok]].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('');
+  const T=totalOf(M);$('#stats').innerHTML=[['Total de casas'+(T.manual?'':' (aprox.)'),T.n],['Pendientes',Math.max(0,T.n-c.nec-c.ok-c.mar)],['No en casa',c.nec],['En casa',c.ok],['Marcadas',c.mar]].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join('');
   $('#pages').innerHTML=m.imgs.length>1?m.imgs.map((_,i)=>`<button class="btn ${i==page?'':'sec'}" data-p="${i}">Parte ${i+1}</button>`).join(''):'';
   const pins=(S.pins[M]||[]).filter(p=>p.i==page).map(p=>{const st=status(M,'P|'+p.id);if(!st.s)return '';
     return `<div class="pin ${st.s}" data-pin="${p.id}" style="left:${p.x}%;top:${p.y}%">${esc(p.label||'•')}${st.nec>1?' ×'+st.nec:''}</div>`}).join('');
   const cl=(m.nums||[])[page]||[];let poly='',bgs='';
   cl.forEach((n,k)=>{const st=status(M,`N|${page}|${k}`);poly+=`<polygon class="${st.s}" data-k="${k}" points="${n.p.map(a=>a.join(',')).join(' ')}"><title>Casa ${n.t||'(sin número)'}</title></polygon>`;
-    if(st.s)bgs+=`<div class="bg" style="left:${n.cx}%;top:${n.cy}%">${st.s=='ok'?'✓':st.nec+'×'}</div>`});
+    if(st.s)bgs+=`<div class="bg" style="left:${n.cx}%;top:${n.cy}%">${st.s=='ok'?'✓':st.s=='mar'?'⚑':st.nec+'×'}</div>`});
   const nbs=`<svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none">${poly}</svg>`+bgs;
   applyZoom();
   $('#mapwrap').innerHTML=`<img src="${m.imgs[page]}" alt="${esc(m.name)}">`+nbs+pins;
@@ -338,7 +338,7 @@ function openDlg(ctx){
 }
 function renderDHist(){
   const rs=D.sp?S.records.filter(x=>x.m==M&&x.sp==D.sp).sort((a,b)=>b.ts-a.ts):[];
-  $('#d-hist').innerHTML=rs.length?rs.map(r=>`<div><span><span class="pill" style="background:var(--${r.r=='ok'?'ok':'nec'})">${RN[r.r]}</span> ${fmt(r.date)} ${esc(r.who)} ${esc(r.note)}${r.ts<cyc(M)?' <i>(ciclo anterior)</i>':''}</span><a data-del="${r.id}">borrar</a></div>`).join(''):'<div class="tip">Sin registros.</div>';
+  $('#d-hist').innerHTML=rs.length?rs.map(r=>`<div><span><span class="pill" style="background:var(--${r.r})">${RN[r.r]}</span> ${fmt(r.date)} ${esc(r.who)} ${esc(r.note)}${r.ts<cyc(M)?' <i>(ciclo anterior)</i>':''}</span><a data-del="${r.id}">borrar</a></div>`).join(''):'<div class="tip">Sin registros.</div>';
 }
 const sameDay=ts=>new Date(ts).toDateString()===new Date().toDateString();
 $('#d-hist').onclick=e=>{const id=e.target.dataset.del;if(!id)return;
@@ -348,7 +348,7 @@ $('#d-hist').onclick=e=>{const id=e.target.dataset.del;if(!id)return;
   else askAdmin('Este registro es de otro día ('+fmt(r.date)+'). Solo se puede borrar el mismo día; para borrarlo ingresa usuario y contraseña.',go)};
 function addRec(sp,label,r,date,who,note){S.records.push({id:Date.now()+Math.random(),m:M,sp,label,r,date,who,note,ts:Date.now()})}
 function quick(r){
-  if(r=='nec'&&D.sp&&status(M,D.sp).s=='ok'){alert('Esta casa ya fue marcada «En casa» (verde). No se puede volver a «No en casa».');return}
+  if(r!='ok'&&D.sp&&status(M,D.sp).s=='ok'){alert('Esta casa ya fue marcada «En casa» (verde). No se puede cambiar a «'+RN[r]+'».');return}
   const label=$('#d-label').value.trim();
   if((D.sp==null||D.pin||D.ask)&&!label){alert('Escribe el número de casa.');$('#d-label').focus();return}
   if(D.sp==null){const id=Date.now();(S.pins[M]=S.pins[M]||[]).push({id,label,u:Date.now(),...D.xy});D.sp='P|'+id;D.pin=S.pins[M][(S.pins[M]).length-1];D.xy=null;$('#d-pin').classList.remove('hide')}
@@ -358,7 +358,7 @@ function quick(r){
   S.who=$('#d-who').value.trim();save();$('#d-note').value='';
   $('#d-title').textContent=D.pin?'Casa '+lab:(lab||'Marca');renderDHist();renderAll();
 }
-$('#d-nec').onclick=()=>quick('nec');$('#d-ok').onclick=()=>quick('ok');
+$('#d-nec').onclick=()=>quick('nec');$('#d-ok').onclick=()=>quick('ok');$('#d-mar').onclick=()=>quick('mar');
 $('#d-close').onclick=()=>$('#dlg').close();
 $('#d-pin').onclick=()=>{
   const go=()=>{S.records.filter(r=>r.m==M&&r.sp==D.sp).forEach(r=>delRec(r.id));S.deleted['pin'+D.pin.id]=Date.now();S.pins[M]=S.pins[M].filter(p=>'P|'+p.id!=D.sp);save();$('#dlg').close();renderAll()};
@@ -378,7 +378,7 @@ const vis=(x,i)=>x.rs[i]?`${fmt(x.rs[i].date)} ${x.rs[i].r=='ok'?'✓':'NEC'}`:'
 function renderHoja(){
   const l=rows();
   $('#h-empty').classList.toggle('hide',!!l.length);
-  $('#h-body').innerHTML=l.map(x=>`<tr data-sp="${esc(x.sp)}" style="cursor:pointer"><td><b>${esc(x.label||'•')}</b></td><td><span class="pill" style="background:var(--${x.last.r=='ok'?'ok':'nec'})">${RN[x.last.r]}</span></td><td>${x.nec}</td><td>${vis(x,0)}</td><td>${vis(x,1)}</td><td>${vis(x,2)}</td><td>${esc(x.last.who)}</td><td>${esc(x.last.note)}</td></tr>`).join('');
+  $('#h-body').innerHTML=l.map(x=>`<tr data-sp="${esc(x.sp)}" style="cursor:pointer"><td><b>${esc(x.label||'•')}</b></td><td><span class="pill" style="background:var(--${x.last.r})">${RN[x.last.r]}</span></td><td>${x.nec}</td><td>${vis(x,0)}</td><td>${vis(x,1)}</td><td>${vis(x,2)}</td><td>${esc(x.last.who)}</td><td>${esc(x.last.note)}</td></tr>`).join('');
 }
 $('#h-body').onclick=e=>{const tr=e.target.closest('tr');if(!tr)return;const x=rows().find(r=>r.sp==tr.dataset.sp);if(x)openDlg({sp:x.sp,label:x.label,pin:x.pin||undefined})};
 ['#h-res','#h-cycle'].forEach(q=>$(q).onchange=renderHoja);
@@ -397,14 +397,14 @@ const csvQ=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 function houseLabel(m,sp,rs){if(sp.startsWith('P|')){const p=(S.pins[m]||[]).find(x=>'P|'+x.id==sp);if(p&&p.label)return p.label}
   return String(rs[rs.length-1].label||'').replace(/^Casa /,'')||'s/n'}
 $('#b-csv').onclick=()=>{
-  const head=['Nº','Territorio','Total de casas','En casa','No en casa','Pendientes','Casas en casa','Casas no en casa'];
+  const head=['Nº','Territorio','Total de casas','En casa','No en casa','Marcadas','Pendientes','Casas en casa','Casas no en casa','Casas marcadas'];
   const rows=MAPS.map(m=>{const by={};S.records.filter(r=>r.m==m.id&&r.ts>=cyc(m.id)).forEach(r=>(by[r.sp]=by[r.sp]||[]).push(r));
-    const ok=[],nec=[];Object.entries(by).forEach(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);(status(m.id,sp).s=='ok'?ok:nec).push(houseLabel(m.id,sp,rs))});
-    const cmp=(a,b)=>a.localeCompare(b,'es',{numeric:true});ok.sort(cmp);nec.sort(cmp);
-    const T=totalOf(m.id).n;return {m,T,ok,nec,pend:Math.max(0,T-ok.length-nec.length)}});
+    const ok=[],nec=[],mar=[];Object.entries(by).forEach(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);(({ok,mar}[status(m.id,sp).s])||nec).push(houseLabel(m.id,sp,rs))});
+    const cmp=(a,b)=>a.localeCompare(b,'es',{numeric:true});ok.sort(cmp);nec.sort(cmp);mar.sort(cmp);
+    const T=totalOf(m.id).n;return {m,T,ok,nec,mar,pend:Math.max(0,T-ok.length-nec.length-mar.length)}});
   const line=a=>a.map(csvQ).join(';');
-  const tot=rows.reduce((a,r)=>({T:a.T+r.T,ok:a.ok+r.ok.length,nec:a.nec+r.nec.length,pend:a.pend+r.pend}),{T:0,ok:0,nec:0,pend:0});
-  const out=[line(head),...rows.map(r=>line([r.m.num||'',r.m.name,r.T,r.ok.length,r.nec.length,r.pend,r.ok.join(', '),r.nec.join(', ')])),line(['','TOTAL',tot.T,tot.ok,tot.nec,tot.pend,'',''])];
+  const tot=rows.reduce((a,r)=>({T:a.T+r.T,ok:a.ok+r.ok.length,nec:a.nec+r.nec.length,mar:a.mar+r.mar.length,pend:a.pend+r.pend}),{T:0,ok:0,nec:0,mar:0,pend:0});
+  const out=[line(head),...rows.map(r=>line([r.m.num||'',r.m.name,r.T,r.ok.length,r.nec.length,r.mar.length,r.pend,r.ok.join(', '),r.nec.join(', '),r.mar.join(', ')])),line(['','TOTAL',tot.T,tot.ok,tot.nec,tot.mar,tot.pend,'','',''])];
   dl('resumen-territorios-'+today()+'.csv','\ufeff'+out.join('\r\n'),'text/csv')};
 $('#b-csv2').onclick=()=>{
   dl('detalle-registros-'+today()+'.csv','\ufeff'+['Fecha;Territorio;Nº;Casa;Resultado;Publicador;Nota',...S.records.map(r=>{const m=mapById(r.m);return [r.date,m?.name,m?.num,r.label,RN[r.r],r.who,r.note].map(csvQ).join(';')})].join('\r\n'),'text/csv')};
@@ -508,6 +508,14 @@ $('#b-total').onclick=()=>askAdmin('Cambiar el total de casas de este mapa.',()=
   if(v===null)return;const n=parseInt(v,10);
   if(v.trim()===''){delete S.cfg[M]}else if(isNaN(n)||n<0||n>1000){alert('Escribe un número válido.');return}else{S.cfg[M]={total:n}}
   S.cfgTs[M]=Date.now();save();renderAll()});
+$('#b-wa').onclick=()=>{
+  const mp=mapById(M),by={};S.records.filter(r=>r.m==M&&r.ts>=cyc(M)).forEach(r=>(by[r.sp]=by[r.sp]||[]).push(r));
+  const g={ok:[],nec:[],mar:[]};Object.entries(by).forEach(([sp,rs])=>{rs.sort((a,b)=>a.ts-b.ts);(g[status(M,sp).s]||g.nec).push(houseLabel(M,sp,rs))});
+  const cmp=(a,b)=>a.localeCompare(b,'es',{numeric:true});Object.values(g).forEach(a=>a.sort(cmp));
+  const T=totalOf(M).n,pend=Math.max(0,T-g.ok.length-g.nec.length-g.mar.length);
+  const ln=(t,a)=>a.length?`\n${t} (${a.length}): ${a.join(', ')}`:`\n${t} (0)`;
+  const txt=`*${mp.num?'Territorio '+mp.num+' – ':''}${mp.name}*\nFecha: ${fmt(today())}${S.who?'\nPublicador: '+S.who:''}`+ln('✅ En casa',g.ok)+ln('🟠 No en casa',g.nec)+ln('🔴 Marcadas',g.mar)+`\n⏳ Pendientes: ${pend} de ${T}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
 $('#b-clear').onclick=()=>askAdmin('Se borrarán todas las marcas y registros de este mapa para todos los usuarios. No se puede deshacer.',clearMap);
 
 // Datos generales: solo con usuario y contraseña
@@ -518,6 +526,12 @@ function renderAll(){
   if(!M){renderMenu();return}
   renderMap();renderHoja();
 }
+// Casas ya marcadas en rojo en el mapa original (se cargan una sola vez como «Marcada»)
+const PRE={"8":[[0,36],[0,53]],"9":[[0,51],[0,52],[0,68],[0,50],[0,58],[0,63],[0,54],[0,39],[0,65],[0,30]],"11":[[0,63],[0,67],[0,76],[0,29],[0,75],[0,80],[0,41]],"18":[[0,25],[0,21]],"28":[[0,27],[0,0],[0,8],[0,20]],"38":[[0,46],[0,15]],"42":[[0,34],[0,17],[0,6],[0,16]],"44":[[0,74]],"48":[[0,234],[0,225],[0,92],[0,224]],"49":[[0,125],[0,165],[0,178]],"50":[[0,143],[0,154],[0,63],[0,126],[0,83],[0,85]],"14":[[0,6],[0,50],[0,79],[0,70],[0,42]],"27":[[0,71]],"31":[[0,42],[0,22],[0,85]],"21":[[0,27],[0,23],[0,50],[0,44]],"22":[[0,0],[0,1],[0,58]],"33":[[0,23]],"5":[[0,49]],"15":[[0,27],[0,4],[0,42]],"16":[[0,21],[0,23]],"6":[[0,47],[0,128]],"30":[[0,77]],"36":[[0,74]],"47":[[0,59],[0,166],[0,213]],"4":[[0,104],[0,110],[0,111],[0,112],[0,109],[0,14],[0,69],[0,93]],"32":[[0,10],[0,79],[0,83],[0,51]],"34":[[0,27],[0,33]],"37":[[0,64],[0,67],[0,69],[0,71],[0,62],[0,54]],"1":[[0,12],[0,39]],"41":[[0,85],[0,35]],"20":[[0,72]],"3":[[0,14],[0,59],[0,8],[0,10]],"29":[[0,32],[0,27]],"40":[[0,62],[0,71],[0,38]],"25":[[0,19],[0,24],[0,25],[0,21]],"2":[[0,38]],"12":[[0,52]],"13":[[0,28]]};
+(function(){let n=0;Object.keys(PRE).forEach(m=>{const mp=mapById(m);if(!mp)return;PRE[m].forEach(([pg,k])=>{const id='pre|'+m+'|'+pg+'|'+k;
+  if(S.deleted[id]||S.records.some(r=>r.id==id))return;const c=((mp.nums||[])[pg]||[])[k];if(!c)return;
+  S.records.push({id,m,sp:'N|'+pg+'|'+k,label:c.t||'',r:'mar',date:today(),who:'Mapa original',note:'Marcada en rojo en el mapa original',ts:cyc(m)+1});n++})});
+  if(n)save()})();
 route();
 setSync(SY.url?'☁ …':'☁ No conectado');if(SY.url)sync();
 </script>
