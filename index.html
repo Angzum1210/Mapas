@@ -150,8 +150,8 @@ h3.grp small{font:600 12px system-ui,sans-serif;background:#e3eaf6;color:var(--p
   <div class="searchbox"><span aria-hidden="true">🔍</span><input class="search" id="q" placeholder="Buscar por nombre o número…" autocomplete="off"></div>
   <div id="menu"></div>
   <div class="card" style="margin-top:20px">
-    <h2>☁ Sincronización con Google Drive</h2>
-    <p class="tip">Cuando alguien guarda un registro, se sube a Google Drive y todos ven los cambios. Pega aquí la URL de la aplicación web (termina en /exec) y la clave.</p>
+    <h2>☁ Datos del servidor (solo conductores)</h2>
+    <p class="tip"><b>Solo los conductores</b> suben la información a Google Drive, porque son quienes tienen el enlace y la clave. Los publicadores no necesitan llenar esto: registran en su celular y envían el resumen por WhatsApp. Si eres conductor, pega aquí la URL de la aplicación web (termina en /exec) y la clave.</p>
     <div class="form">
       <div style="grid-column:1/-1"><label>URL de la aplicación web</label><input id="s-url" placeholder="https://script.google.com/macros/s/…/exec"></div>
       <div><label>Clave</label><input id="s-key" type="password"></div>
@@ -478,7 +478,7 @@ async function sync(manual){
 }
 $('#sync').onclick=()=>sync(true);
 document.querySelectorAll('.finish').forEach(b=>b.onclick=async()=>{
-  if(!SY.url){alert('Los registros quedaron guardados en este dispositivo. Para subirlos a Google Drive configura la sincronización en el menú.');return}
+  if(!SY.url){alert('Tus registros quedaron guardados en este dispositivo. Envía el resumen por WhatsApp al conductor: solo los conductores suben la información a Google Drive.');return}
   b.disabled=true;const ok=await sync(true);b.disabled=false;
   if(ok){alert('✔ Cambios subidos a Google Drive.');location.hash=''}
 });
